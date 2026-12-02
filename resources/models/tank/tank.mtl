@@ -1,0 +1,18 @@
+# Generat de tools/generate_models.py
+newmtl camo
+Ka 0.1 0.1 0.1
+Kd 0.300 0.380 0.200
+Ks 0.200 0.200 0.200
+Ns 16
+
+newmtl tracks
+Ka 0.1 0.1 0.1
+Kd 0.120 0.120 0.120
+Ks 0.100 0.100 0.100
+Ns 8
+
+newmtl metal
+Ka 0.1 0.1 0.1
+Kd 0.350 0.350 0.350
+Ks 0.500 0.500 0.500
+Ns 32

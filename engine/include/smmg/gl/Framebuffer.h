@@ -15,7 +15,8 @@ namespace smmg::gl {
 class Framebuffer {
 public:
     enum class Kind {
-        ColorDepth, // textura de culoare RGBA16F + textura de adancime
+        ColorDepth,        // textura de culoare RGBA16F + textura de adancime
+        ColorDepthStencil, // ca ColorDepth, dar adancimea are si 8 biti de stencil (DEPTH24_STENCIL8)
         DepthOnly,  // doar textura de adancime (shadow mapping)
     };
 

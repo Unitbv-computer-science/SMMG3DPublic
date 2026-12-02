@@ -5,6 +5,7 @@ Toate texturile sunt create din zgomot, deci nu au restrictii de licenta:
   resources/textures/skybox_night/*.jpg   cer de noapte cu stele (cubemap, Lab 10)
   resources/textures/terrain/*.png        iarba, piatra, zapada, nisip (repetabile, Lab 11-12)
   resources/textures/water/*.png          harta DuDv si harta de normale (repetabile, Lab 12)
+  resources/textures/bricks*.png, stones.png  caramizi (+ harta de normale) si pietre (Lab 5, 7)
 
 Necesita numpy si Pillow:  pip install numpy pillow
 Utilizare:  python tools/generate_textures.py
@@ -110,9 +111,63 @@ def sand_texture(size: int = 512) -> None:
     save_rgb(ROOT / "terrain" / "sand.png", np.stack([base, base * 0.88, base * 0.66], axis=-1))
 
 
+def normal_from_height(height: np.ndarray, strength: float) -> np.ndarray:
+    dx = (np.roll(height, -1, axis=1) - np.roll(height, 1, axis=1)) * 0.5 * strength
+    dy = (np.roll(height, -1, axis=0) - np.roll(height, 1, axis=0)) * 0.5 * strength
+    # Harta de normale in spatiul tangent: x = dreapta (u), y = sus (v), z = in afara suprafetei.
+    # Imaginea se incarca intoarsa pe verticala (v creste in sus), deci y = +dy al randurilor.
+    n = np.stack([-dx, dy, np.ones_like(dx)], axis=-1)
+    n /= np.linalg.norm(n, axis=-1, keepdims=True)
+    return n * 0.5 + 0.5
+
+
+def bricks_texture(size: int = 512) -> None:
+    rows, cols, mortar = 8, 4, 0.06
+    y, x = np.mgrid[0:size, 0:size] / size
+    row = np.floor(y * rows)
+    xs = x * cols + 0.5 * (row % 2)  # fiecare rand este decalat cu o jumatate de caramida
+    fx, fy = xs % 1.0, (y * rows) % 1.0
+    edge = np.minimum(np.minimum(fx, 1 - fx) * 2.0 / cols * rows, np.minimum(fy, 1 - fy) * 2.0)
+    brick = np.clip((edge - mortar) / 0.05, 0.0, 1.0)  # 0 in mortar, 1 pe caramida, rotunjit la margine
+    rough = tileable_noise(size, 1.8)
+    tone = RNG.random((rows, cols + 1))[row.astype(int), np.floor(xs).astype(int) % (cols + 1)]
+    color_brick = np.stack([0.55 + 0.15 * tone, 0.22 + 0.06 * tone, 0.16 + 0.04 * tone], axis=-1)
+    color_brick *= (0.8 + 0.4 * rough)[..., None]
+    color_mortar = np.stack([0.62, 0.60, 0.56])[None, None, :] * (0.85 + 0.3 * rough)[..., None]
+    albedo = color_mortar * (1 - brick[..., None]) + color_brick * brick[..., None]
+    save_rgb(ROOT / "bricks.png", albedo)
+    height = brick * 0.8 + 0.2 * rough
+    save_rgb(ROOT / "bricks_normal.png", normal_from_height(height, 6.0))
+
+
+def stones_texture(size: int = 512) -> None:
+    # Pietre: celule Voronoi periodice.
+    count = 28
+    pts = RNG.random((count, 2)) * size
+    y, x = np.mgrid[0:size, 0:size]
+    d1 = np.full((size, size), 1e9)
+    d2 = np.full((size, size), 1e9)
+    cell = np.zeros((size, size), dtype=int)
+    for i, (px, py) in enumerate(pts):
+        for ox in (-size, 0, size):
+            for oy in (-size, 0, size):
+                d = np.hypot(x - px - ox, y - py - oy)
+                closer = d < d1
+                d2 = np.where(closer, d1, np.minimum(d2, d))
+                cell = np.where(closer, i, cell)
+                d1 = np.where(closer, d, d1)
+    border = np.clip((d2 - d1) / 6.0, 0.0, 1.0)
+    tone = RNG.random(count)[cell]
+    rough = tileable_noise(size, 1.5)
+    base = (0.35 + 0.3 * tone) * (0.8 + 0.35 * rough) * (0.35 + 0.65 * border)
+    save_rgb(ROOT / "stones.png", np.stack([base, base * 0.95, base * 0.88], axis=-1))
+
+
 if __name__ == "__main__":
     # Ordinea apelurilor conteaza: toate folosesc acelasi generator aleator (RNG).
     terrain_textures()
     water_textures()
     night_sky()
     sand_texture()
+    bricks_texture()
+    stones_texture()
