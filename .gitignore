@@ -1,0 +1,10 @@
+build/
+out/
+.vs/
+.vscode/
+.idea/
+CMakeSettings.json
+CMakeUserPresets.json
+*.user
+*.suo
+imgui.ini

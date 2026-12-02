@@ -1,0 +1,109 @@
+#include "smmg/gl/Framebuffer.h"
+
+#include "smmg/core/Log.h"
+
+#include <glad/gl.h>
+
+#include <utility>
+
+namespace smmg::gl {
+
+Framebuffer::Framebuffer(int w, int h, Kind k)
+    : width(w), height(h), kind(k)
+{
+    Create();
+}
+
+Framebuffer::~Framebuffer()
+{
+    Destroy();
+}
+
+Framebuffer::Framebuffer(Framebuffer&& other) noexcept
+    : id(std::exchange(other.id, 0u)),
+      width(other.width),
+      height(other.height),
+      kind(other.kind),
+      color(std::move(other.color)),
+      depth(std::move(other.depth))
+{
+    other.color.reset();
+    other.depth.reset();
+}
+
+Framebuffer& Framebuffer::operator=(Framebuffer&& other) noexcept
+{
+    if (this != &other) {
+        Destroy();
+        id = std::exchange(other.id, 0u);
+        width = other.width;
+        height = other.height;
+        kind = other.kind;
+        color = std::move(other.color);
+        depth = std::move(other.depth);
+        other.color.reset();
+        other.depth.reset();
+    }
+    return *this;
+}
+
+void Framebuffer::Create()
+{
+    glGenFramebuffers(1, &id);
+    glBindFramebuffer(GL_FRAMEBUFFER, id);
+
+    depth.emplace(width, height, GL_DEPTH_COMPONENT32F, GL_DEPTH_COMPONENT, GL_FLOAT);
+    glFramebufferTexture2D(GL_FRAMEBUFFER, GL_DEPTH_ATTACHMENT, GL_TEXTURE_2D, depth->Id(), 0);
+
+    if (kind == Kind::ColorDepth) {
+        color.emplace(width, height, GL_RGBA16F, GL_RGBA, GL_FLOAT);
+        glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, color->Id(), 0);
+    } else {
+        // Shadow map: in afara hartii, adancimea este maxima (fara umbra).
+        depth->SetWrap(GL_CLAMP_TO_BORDER, GL_CLAMP_TO_BORDER);
+        const float border[] = {1.0f, 1.0f, 1.0f, 1.0f};
+        glTexParameterfv(GL_TEXTURE_2D, GL_TEXTURE_BORDER_COLOR, border);
+        glDrawBuffer(GL_NONE);
+        glReadBuffer(GL_NONE);
+    }
+
+    if (glCheckFramebufferStatus(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE) {
+        log::Error("Framebuffer incomplet ({}x{})", width, height);
+    }
+    glBindFramebuffer(GL_FRAMEBUFFER, 0);
+}
+
+void Framebuffer::Destroy()
+{
+    color.reset();
+    depth.reset();
+    if (id) {
+        glDeleteFramebuffers(1, &id);
+        id = 0;
+    }
+}
+
+void Framebuffer::Bind() const
+{
+    glBindFramebuffer(GL_FRAMEBUFFER, id);
+    glViewport(0, 0, width, height);
+}
+
+void Framebuffer::BindDefault(int windowWidth, int windowHeight)
+{
+    glBindFramebuffer(GL_FRAMEBUFFER, 0);
+    glViewport(0, 0, windowWidth, windowHeight);
+}
+
+void Framebuffer::Resize(int w, int h)
+{
+    if (w == width && h == height) {
+        return;
+    }
+    Destroy();
+    width = w;
+    height = h;
+    Create();
+}
+
+} // namespace smmg::gl
