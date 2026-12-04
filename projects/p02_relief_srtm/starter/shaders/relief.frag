@@ -10,9 +10,9 @@ out vec4 FragColor;
 
 void main()
 {
-    // TODO (cerinta 3): culoarea dupa altitudine (vWorldPos.y), cu pragurile si culorile primite ca uniforme.
+    // TODO (cerinta 2 si 3): culoarea dupa altitudine (vWorldPos.y), cu pragurile si culorile primite ca uniforme.
     vec3 albedo = vec3(0.6);
 
-    // TODO (cerinta 2): iluminare difuza cu normala si directia soarelui.
+    // TODO (cerinta 1): iluminare difuza cu normala si directia soarelui.
     FragColor = vec4(albedo * (uAmbient + uLightColor * 0.5), 1.0);
 }
