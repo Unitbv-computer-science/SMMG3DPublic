@@ -9,6 +9,40 @@ selectat cu stencil buffer și efecte aplicate întregii imagini după randarea 
 ferestre (`resources/textures/grass.png`, `window.png`, ambele cu canal alfa), fără transparență.
 Fereastra ImGui are deja controalele.
 
+## Pregătire
+
+1. Salvați lucrul de la laboratorul anterior (`git commit`) și aduceți ultima versiune a repository-ului (`git pull`), ca în [îndrumarul general](../../docs/lucrul-cu-repository-ul.md).
+2. În Visual Studio alegeți ținta **`lab09_blending_post.exe`** și rulați cu F5. Fără modificări, aplicația pornește și afișează scena de pornire descrisă mai sus.
+3. Lucrați în `labs/lab09_blending_post/starter/`. Locurile de completat sunt marcate cu `TODO (cerinta N)`.
+
+## Noțiuni teoretice
+
+**Alpha test.** Pentru iarbă, frunze sau garduri folosim texturi cu canal alfa. Fragmentele aproape
+transparente se aruncă din shader cu `discard`; restul se desenează normal, cu test de adâncime.
+
+**Blending.** Pentru sticlă sau apă vrem amestec: culoarea nouă se combină cu cea deja aflată în
+framebuffer, de obicei `alfa · sursă + (1 − alfa) · destinație`. Ordinea contează: obiectele opace se
+desenează întâi, iar cele transparente **sortate de la cel mai îndepărtat la cel mai apropiat** de
+cameră, altfel cele din față le ascund pe cele din spate prin testul de adâncime.
+
+**Stencil buffer.** Un buffer suplimentar de 8 biți pe pixel în care putem „marca” zone ale ecranului și
+apoi desena doar acolo (sau doar în afara lor). Un contur de selecție se face desenând obiectul și
+marcând pixelii lui, apoi desenând obiectul puțin mărit, într-o culoare plină, doar unde nu e marcat.
+
+**Framebuffer-e proprii.** În loc să desenăm direct pe ecran, desenăm scena într-un *framebuffer
+object* (FBO) care are o textură de culoare și un buffer de adâncime și stencil. Apoi desenăm un
+dreptunghi pe tot ecranul cu această textură, iar fragment shader-ul o poate prelucra.
+
+**Post-procesare.** Pe imaginea scenei aplicăm efecte: inversarea culorilor, tonuri de gri (luminanța
+ponderată, ochiul fiind mai sensibil la verde), sau **convoluții 3 × 3**, în care fiecare pixel nou este
+suma ponderată a vecinilor: accentuare, blur, detectarea muchiilor. O vignetă întunecă marginile.
+
+## Rezultatul așteptat
+
+![Laborator 9 – Stencil, blending, post-procesare – rezultatul așteptat](img/rezultat.jpg)
+
+*Captură din aplicația cu toate cerințele rezolvate.*
+
 ## Cerințe (10 puncte)
 
 1. **Iarba (2 p).** O rețea de 10 × 10 smocuri pe toată podeaua. În fragment shader pixelii aproape
@@ -38,3 +72,11 @@ Fereastra ImGui are deja controalele.
 - Ordinea pentru contur: obiectele care nu au contur scriu 0 în stencil (sau nimic), obiectul selectat
   scrie 1, iar conturul se desenează doar unde stencil-ul nu este 1.
 - Imaginea dintr-un framebuffer nu are MSAA; marginile pot părea mai zimțate decât fără post-procesare.
+
+## Resurse
+
+- [Learn OpenGL – Blending](https://learnopengl.com/Advanced-OpenGL/Blending)
+- [Learn OpenGL – Stencil testing](https://learnopengl.com/Advanced-OpenGL/Stencil-testing)
+- [Learn OpenGL – Framebuffers](https://learnopengl.com/Advanced-OpenGL/Framebuffers)
+- [Texturi gratuite: ambientCG](https://ambientcg.com)
+- Cursul asociat și [îndrumarul general](../../docs/lucrul-cu-repository-ul.md)

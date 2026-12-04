@@ -9,10 +9,18 @@ Facultatea de Matematică și Informatică.
 | Folder | Conținut |
 | --- | --- |
 | `engine/` | Biblioteca `smmg::engine`: aplicație, input, shadere, buffere, texturi, framebuffer, mesh, modele, cameră |
-| `labs/` | Câte un folder per laborator: `README.md` cu cerințele și `starter/` cu scheletul de cod |
+| `labs/` | Câte un folder per laborator: `README.md` cu îndrumarul și `starter/` cu scheletul de cod |
+| `docs/` | Îndrumarul general (lucrul cu repository-ul) și lista îndrumarelor |
 | `examples/engine_demo` | Demo: cameră, mesh-uri generate, texturi, Blinn-Phong, skybox |
 | `resources/` | Shadere, texturi și modele comune |
 | `third_party/glad` | Încărcătorul OpenGL 4.6 core, generat cu glad2 |
+
+## Îndrumare de laborator
+
+Îndrumarul fiecărui laborator este `README.md` din folderul lui (`labs/labNN_nume/`): noțiuni
+teoretice, rezultatul așteptat, cerințele punctate, bonusul, indicațiile și resursele. Lista completă
+este în [docs/README.md](docs/README.md), iar [docs/lucrul-cu-repository-ul.md](docs/lucrul-cu-repository-ul.md)
+explică clonarea, compilarea, salvarea lucrului și actualizările.
 
 ## Cerințe
 

@@ -9,6 +9,45 @@ punctiforme și un reflector (lanternă).
 toate variabilele uniforme (coeficienții, lampa, atenuarea, lanterna). Fereastra ImGui are controalele.
 Shaderul `lit.frag` colorează deocamdată obiectele uniform, fără lumină.
 
+## Pregătire
+
+1. Salvați lucrul de la laboratorul anterior (`git commit`) și aduceți ultima versiune a repository-ului (`git pull`), ca în [îndrumarul general](../../docs/lucrul-cu-repository-ul.md).
+2. În Visual Studio alegeți ținta **`lab06_lighting.exe`** și rulați cu F5. Fără modificări, aplicația pornește și afișează scena de pornire descrisă mai sus.
+3. Lucrați în `labs/lab06_lighting/starter/`. Locurile de completat sunt marcate cu `TODO (cerinta N)`.
+
+## Noțiuni teoretice
+
+**Modelul Phong** aproximează lumina reflectată de o suprafață ca sumă a trei componente:
+
+- **ambientală**: o lumină slabă, aceeași peste tot, care simulează lumina reflectată de restul scenei
+  (`ka · culoareLumină`);
+- **difuză** (legea lui Lambert): proporțională cu cosinusul unghiului dintre normala suprafeței N și
+  direcția spre lumină L, adică `kd · max(N · L, 0)`; nu depinde de poziția privitorului;
+- **speculară**: pata strălucitoare care se mută când ne mișcăm. Phong compară direcția privirii V cu
+  raza reflectată R: `ks · max(V · R, 0)^n`. **Blinn-Phong** folosește vectorul median `H = normalize(L + V)`
+  și calculează `ks · max(N · H, 0)^n`; arată mai natural la unghiuri mari.
+
+Exponentul n (*shininess*) controlează mărimea petei: valori mari dau suprafețe lucioase.
+
+**Normalele** trebuie să rămână perpendiculare pe suprafață și după transformări. Pentru asta se
+înmulțesc cu *matricea normalelor*, transpusa inversei matricii model, și se normalizează în fragment
+shader după interpolare.
+
+**Tipuri de lumină.**
+
+- *direcțională* (soarele): doar o direcție, aceeași pentru toată scena;
+- *punctiformă* (bec): o poziție, cu **atenuare** `1 / (Kc + Kl·d + Kq·d²)`, unde d este distanța;
+- *reflector* (lanternă): poziție, direcție și un con. Intensitatea scade lin între unghiul interior și
+  cel exterior, ca marginea luminii să nu fie tăiată brusc.
+
+Contribuțiile mai multor lumini se adună.
+
+## Rezultatul așteptat
+
+![Laborator 6 – Lumina Blinn-Phong și tipuri de lumină – rezultatul așteptat](img/rezultat.jpg)
+
+*Captură din aplicația cu toate cerințele rezolvate.*
+
 ## Cerințe (10 puncte)
 
 1. **Componenta ambientală (1 p).** `ka · culoareLumină · culoareObiect`, cu `ka` între 0 și 1.
@@ -36,3 +75,10 @@ Shaderul `lit.frag` colorează deocamdată obiectele uniform, fără lumină.
 - Comparați cosinusuri, nu unghiuri: `dot(-L, direcțieReflector)` față de `cos(unghi)`.
 - În documentul vechi coeficienții se modificau cu tastele A/Z, D/C, S/X. Aceste taste mișcă acum camera,
   deci coeficienții se modifică din ImGui.
+
+## Resurse
+
+- [Learn OpenGL – Basic Lighting](https://learnopengl.com/Lighting/Basic-Lighting)
+- [Learn OpenGL – Light casters](https://learnopengl.com/Lighting/Light-casters)
+- [Learn OpenGL – Advanced Lighting (Blinn-Phong)](https://learnopengl.com/Advanced-Lighting/Advanced-Lighting)
+- Cursul asociat și [îndrumarul general](../../docs/lucrul-cu-repository-ul.md)

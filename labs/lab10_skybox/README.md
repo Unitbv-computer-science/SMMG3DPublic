@@ -11,6 +11,42 @@ Fereastra ImGui are deja butoanele pentru efect, material și zi/noapte. Shadere
 
 Imaginile cerului sunt în `resources/textures/skybox` (zi) și `resources/textures/skybox_night` (noapte).
 
+## Pregătire
+
+1. Salvați lucrul de la laboratorul anterior (`git commit`) și aduceți ultima versiune a repository-ului (`git pull`), ca în [îndrumarul general](../../docs/lucrul-cu-repository-ul.md).
+2. În Visual Studio alegeți ținta **`lab10_skybox.exe`** și rulați cu F5. Fără modificări, aplicația pornește și afișează scena de pornire descrisă mai sus.
+3. Lucrați în `labs/lab10_skybox/starter/`. Locurile de completat sunt marcate cu `TODO (cerinta N)`.
+
+## Noțiuni teoretice
+
+**Cubemap.** O textură formată din șase imagini pătrate, câte una pentru fiecare față a unui cub (+X,
+−X, +Y, −Y, +Z, −Z). Nu se citește cu coordonate (u, v), ci cu o **direcție** 3D: placa video alege fața
+și punctul în care direcția iese din cub.
+
+**Skybox.** Cerul este un cub mare desenat în jurul camerei, cu cubemap-ul pe interior. Pentru ca
+cerul să pară infinit:
+
+- din matricea de vizualizare păstrăm doar rotația, deci cubul se mișcă odată cu camera;
+- în vertex shader forțăm adâncimea maximă, iar testul de adâncime se setează la „mai mic sau egal”;
+- skybox-ul se desenează ultimul, ca fragmentele acoperite de scenă să nu mai fie calculate.
+
+**Reflexie.** Pe un obiect lucios, direcția de vedere se reflectă față de normală (`reflect`), iar
+culoarea se citește din cubemap pe direcția reflectată. Obiectul pare o oglindă care arată cerul.
+
+**Refracție.** Lumina se frânge la trecerea dintr-un mediu în altul, după legea lui Snell. Funcția
+`refract` primește raportul indicilor de refracție: aer → apă 1/1,33, aer → sticlă 1/1,52,
+aer → diamant 1/2,42.
+
+**Efectul Fresnel.** Cât din lumină se reflectă depinde de unghi: privind perpendicular vedem prin
+suprafață, privind razant vedem o oglindă. Aproximarea Schlick, `F = F0 + (1 − F0)(1 − cos θ)^5`,
+amestecă reflexia și refracția. Amestecând două cubemap-uri obținem tranziția zi / noapte.
+
+## Rezultatul așteptat
+
+![Laborator 10 – Skybox și maparea mediului – rezultatul așteptat](img/rezultat.jpg)
+
+*Captură din aplicația cu toate cerințele rezolvate.*
+
 ## Cerințe (10 puncte)
 
 1. **Textura cubică (2 p).** Completați `LoadCubemap`: șase imagini (`right`, `left`, `top`, `bottom`,
@@ -47,3 +83,11 @@ Efectul (reflexie, refracție, Fresnel) și materialul se aleg din fereastra ImG
   care se rotește este greșită.
 - Dacă vedeți linii la marginile dintre fețele cerului, lipsește `GL_CLAMP_TO_EDGE` pe una din axe.
 - Dacă skybox-ul acoperă obiectele, verificați `clip.xyww` și `GL_LEQUAL`.
+
+## Resurse
+
+- [Learn OpenGL – Cubemaps](https://learnopengl.com/Advanced-OpenGL/Cubemaps)
+- [OpenGL sky (cer procedural)](https://github.com/shff/opengl_sky)
+- [Atmosphere (împrăștierea atmosferică)](https://github.com/danielshervheim/atmosphere)
+- [Cubemap-uri gratuite: Humus](https://www.humus.name/index.php?page=Textures)
+- Cursul asociat și [îndrumarul general](../../docs/lucrul-cu-repository-ul.md)

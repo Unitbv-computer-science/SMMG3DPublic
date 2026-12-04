@@ -9,6 +9,38 @@
 calculează matricile de vizualizare și proiecție și axele camerei. Voi scrieți clasa
 `MyCameraController`, care mută și rotește camera.
 
+## Pregătire
+
+1. Salvați lucrul de la laboratorul anterior (`git commit`) și aduceți ultima versiune a repository-ului (`git pull`), ca în [îndrumarul general](../../docs/lucrul-cu-repository-ul.md).
+2. În Visual Studio alegeți ținta **`lab04_camera.exe`** și rulați cu F5. Fără modificări, aplicația pornește și afișează scena de pornire descrisă mai sus.
+3. Lucrați în `labs/lab04_camera/starter/`. Locurile de completat sunt marcate cu `TODO (cerinta N)`.
+
+## Noțiuni teoretice
+
+**Camera ca matrice de vizualizare.** OpenGL nu are o cameră: mutăm toată lumea în sens invers. Matricea
+de vizualizare se construiește cu `lookAt` din poziția camerei, punctul privit și direcția „sus”.
+
+**Unghiuri Euler.** Orientarea camerei se descrie prin *yaw* (rotație stânga-dreapta, în jurul axei Y)
+și *pitch* (sus-jos). Din ele se calculează vectorul **înainte**; vectorul **dreapta** este produsul
+vectorial dintre înainte și axa Y a lumii, iar vectorul **sus** al camerei vine din dreapta × înainte.
+*Pitch*-ul se limitează la ±89°, altfel înainte devine paralel cu axa Y și produsul vectorial dispare
+(*gimbal lock*). Quaternionii evită această problemă și sunt folosiți pentru rotații libere.
+
+**Mișcarea independentă de cadre.** Pentru ca viteza camerei să nu depindă de calculator, deplasarea pe
+un cadru este `viteză × deltaTime`, unde `deltaTime` este timpul scurs de la cadrul anterior.
+
+**Camera FPS și camera orbită.** Camera FPS se mișcă liber (W A S D, Q E) și se rotește cu mouse-ul.
+Camera orbită privește mereu același punct și se deplasează pe o sferă în jurul lui, cu poziția dată de
+rază, azimut și elevație (coordonate sferice).
+
+**Zoom-ul** se face micșorând unghiul de vizualizare al proiecției perspective, nu mutând camera.
+
+## Rezultatul așteptat
+
+![Laborator 4 – Camera interactivă – rezultatul așteptat](img/rezultat.jpg)
+
+*Captură din aplicația cu toate cerințele rezolvate.*
+
 ## Cerințe (10 puncte)
 
 1. **Deplasarea (3 p).** **W/S** înainte și înapoi pe direcția privirii, **A/D** stânga și dreapta, **Q/E**
@@ -35,3 +67,9 @@ calculează matricile de vizualizare și proiecție și axele camerei. Voi scrie
   în care a fost apăsată (potrivit pentru comutatoare ca R, O, P).
 - Pe ecran axa y crește în jos, deci mouse-ul împins în sus are `MouseDelta().y < 0`.
 - `camera.Rotate(yaw, pitch)` adaugă unghiurile și limitează singur pitch-ul.
+
+## Resurse
+
+- [Learn OpenGL – Camera](https://learnopengl.com/Getting-started/Camera)
+- [Euler angles vs. quaternions (3D Game Engine Programming)](https://www.3dgep.com/understanding-quaternions/)
+- Cursul asociat și [îndrumarul general](../../docs/lucrul-cu-repository-ul.md)

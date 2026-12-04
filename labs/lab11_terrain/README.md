@@ -10,6 +10,45 @@ câmpului vizual (frustum culling).
 sunt gata. De completat: `starter/Terrain.cpp`, `starter/shaders/terrain.frag` și cerința 5 din
 `starter/main.cpp`. Terenul are 512 × 512 celule de 1 m, împărțite în 8 × 8 sectoare de 64 × 64 celule.
 
+## Pregătire
+
+1. Salvați lucrul de la laboratorul anterior (`git commit`) și aduceți ultima versiune a repository-ului (`git pull`), ca în [îndrumarul general](../../docs/lucrul-cu-repository-ul.md).
+2. În Visual Studio alegeți ținta **`lab11_terrain.exe`** și rulați cu F5. Fără modificări, aplicația pornește și afișează scena de pornire descrisă mai sus.
+3. Lucrați în `labs/lab11_terrain/starter/`. Locurile de completat sunt marcate cu `TODO (cerinta N)`.
+
+## Noțiuni teoretice
+
+**Harta de înălțimi.** Terenul este o grilă regulată în planul XZ; fiecare vârf are o singură înălțime
+y = h(x, z). Înălțimile pot veni dintr-o imagine în tonuri de gri sau dintr-o funcție procedurală.
+
+**Zgomot Perlin și fBm.** Zgomotul Perlin dă valori pseudo-aleatoare care variază lin. Un relief natural
+se obține adunând mai multe **octave** de zgomot (*fractional Brownian motion*): fiecare octavă are
+frecvența de *lacunaritate* ori mai mare (de obicei 2) și amplitudinea de *persistență* ori mai mică (de
+obicei 0,5). Același *seed* dă mereu același teren. Normalizând înălțimile în [0, 1] și ridicându-le la
+o putere mai mare ca 1 obținem văi largi și vârfuri ascuțite.
+
+**Normale prin diferențe centrale.** Panta pe X și pe Z se află din înălțimile vecinilor stânga-dreapta,
+respectiv față-spate. Normala este perpendiculară pe aceste pante, deci netedă și identică pe marginea
+dintre două bucăți de teren.
+
+**Texturare după altitudine și pantă.** Fragment shader-ul amestecă trei texturi: iarbă jos, stâncă unde
+panta e mare (componenta Y a normalei e mică) și zăpadă sus, dar nu pe pereți verticali. Ceața spre
+orizont ascunde capătul terenului.
+
+**Mersul pe teren.** Altitudinea într-un punct oarecare se află prin **interpolare biliniară** între
+cele patru vârfuri ale celulei în care cade punctul.
+
+**Nivel de detaliu (LOD).** Terenul se împarte în sectoare. Sectoarele apropiate se desenează cu toate
+vârfurile, cele îndepărtate cu pas 2 sau 4. Între sectoare cu niveluri diferite apar fisuri, acoperite cu
+„fuste” verticale pe margini. **Frustum culling**: sectoarele a căror cutie se află în întregime în afara
+celor 6 planuri ale frustumului camerei nu se desenează deloc.
+
+## Rezultatul așteptat
+
+![Laborator 11 – Teren procedural – rezultatul așteptat](img/rezultat.jpg)
+
+*Captură din aplicația cu toate cerințele rezolvate.*
+
 ## Cerințe (10 puncte)
 
 1. **Grila (1 p).** În `BuildSectorMesh` construiți vârfurile (n + 1) × (n + 1) și indicii sectorului
@@ -47,3 +86,11 @@ sunt gata. De completat: `starter/Terrain.cpp`, `starter/shaders/terrain.frag` �
   de aceea le calculăm direct din heightmap.
 - „Îngheață frustum” păstrează frustum-ul curent: mutați camera și vedeți ce sectoare au fost eliminate.
 - Matricea glm este stocată pe coloane: `m[c][r]` este coloana c, rândul r.
+
+## Resurse
+
+- [Inigo Quilez – fBm](https://iquilezles.org/articles/fbm/)
+- [Red Blob Games – terrain from noise](https://www.redblobgames.com/maps/terrain-from-noise/)
+- [Gribb & Hartmann – extragerea planurilor frustumului (PDF)](https://www.gamedevs.org/uploads/fast-extraction-viewing-frustum-planes-from-world-view-projection-matrix.pdf)
+- [Exemplu: OpenGL Procedural Terrain](https://github.com/teodorplop/OpenGL-Procedural-Terrain)
+- Cursul asociat și [îndrumarul general](../../docs/lucrul-cu-repository-ul.md)
