@@ -10,10 +10,13 @@ Facultatea de Matematică și Informatică.
 | --- | --- |
 | `engine/` | Biblioteca `smmg::engine`: aplicație, input, shadere, buffere, texturi, framebuffer, mesh, modele, cameră |
 | `labs/` | Câte un folder per laborator: `README.md` cu îndrumarul și `starter/` cu scheletul de cod |
+| `projects/` | Cele 18 teme de proiect: fișa fiecărei teme (`README.md`) și scheletul de pornire (`starter/`) |
 | `docs/` | Îndrumarul general (lucrul cu repository-ul) și lista îndrumarelor |
 | `examples/engine_demo` | Demo: cameră, mesh-uri generate, texturi, Blinn-Phong, skybox |
-| `resources/` | Shadere, texturi și modele comune |
+| `examples/kit_demo` | Demo pentru kit-ul de proiect: teren SRTM cu imagine satelitară, cer zi–noapte, nori, particule, traseu, HUD |
+| `resources/` | Shadere, texturi, modele și date geografice comune (`resources/geo`: SRTM, Sentinel-2, GeoJSON) |
 | `third_party/glad` | Încărcătorul OpenGL 4.6 core, generat cu glad2 |
+
 
 ## Îndrumare de laborator
 
@@ -21,6 +24,11 @@ Facultatea de Matematică și Informatică.
 teoretice, rezultatul așteptat, cerințele punctate, bonusul, indicațiile și resursele. Lista completă
 este în [docs/README.md](docs/README.md), iar [docs/lucrul-cu-repository-ul.md](docs/lucrul-cu-repository-ul.md)
 explică clonarea, compilarea, salvarea lucrului și actualizările.
+
+## Proiecte
+
+Lista temelor, regulile, etapele, evaluarea și kit-ul de proiect din engine sunt în
+[projects/README.md](projects/README.md). Fiecare temă are fișa ei în `projects/pNN_nume/README.md`.
 
 ## Cerințe
 
@@ -32,7 +40,26 @@ explică clonarea, compilarea, salvarea lucrului și actualizările.
 
 ## Compilare și rulare
 
-### Visual Studio 2022
+### Visual Studio: soluții (.sln)
+
+1. Dublu click pe `Visual_Studio.bat` din folderul repository-ului. Scriptul generează cu CMake soluțiile
+   în `build/vs` (prima dată durează câteva minute, pentru că se descarcă și se compilează dependențele) și
+   deschide folderul `build/vs/Solutii`.
+2. În `build/vs/Solutii` alegeți ce deschideți:
+   - `lab01_triangle.bat`, `lab02_transforms.bat`, ... : soluția unui singur laborator;
+   - `p01_zbor_avion.bat`, `p02_relief_srtm.bat`, ... : soluția unui singur proiect;
+   - `_Laboratoare.bat`, `_Proiecte.bat`, `_SMMG3D.bat`: toate laboratoarele, toate proiectele, totul.
+
+   Soluțiile sunt și direct în `build/vs/labs/<laborator>/<laborator>.sln` și
+   `build/vs/projects/<proiect>/<proiect>.sln`.
+3. Apăsați F5. Proiectul de pornire este deja setat (laboratorul sau proiectul din soluție).
+
+Codul se modifică în `labs/...` și `projects/...`, nu în `build/vs`. După ce adăugați un fișier `.cpp` nou,
+rulați din nou `Visual_Studio.bat` (sau compilați: CMake observă singur fișierele noi și reîncarcă soluția).
+Nu copiați și nu mutați fișierele `.sln` / `.vcxproj`: conțin căi spre folderul în care au fost generate.
+
+
+### Visual Studio: deschiderea folderului (fără .sln)
 
 1. `File > Open > Folder...` și alegeți folderul repository-ului.
 2. Așteptați configurarea CMake (prima dată durează câteva minute din cauza Assimp).

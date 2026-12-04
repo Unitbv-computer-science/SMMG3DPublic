@@ -28,7 +28,16 @@ vă păstrați lucrul de la o săptămână la alta, chiar dacă lucrați pe alt
 
 ## 3. Compilare și rulare
 
-**Visual Studio 2022**
+**Visual Studio, cu soluții (.sln)** (recomandat)
+
+1. Dublu click pe `Visual_Studio.bat` din folderul repository-ului. Prima dată durează câteva minute.
+2. Se deschide folderul `build/vs/Solutii`: dublu click pe laboratorul vostru (de exemplu
+   `lab01_triangle.bat`) sau pe proiectul echipei (de exemplu `p01_zbor_avion.bat`).
+3. Apăsați F5.
+
+Fișierele `.sln` se regenerează, deci nu le mutați și nu le puneți în git; lucrați în `labs/` și `projects/`.
+
+**Visual Studio, cu folderul deschis direct**
 
 1. `File > Open > Folder...` și alegeți folderul repository-ului.
 2. Așteptați să se termine configurarea CMake (prima dată durează câteva minute, din cauza Assimp).

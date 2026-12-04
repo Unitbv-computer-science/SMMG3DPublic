@@ -16,6 +16,21 @@
       }
     },
     {
+      "name": "vs",
+      "displayName": "Solutii Visual Studio (.sln), x64",
+      "description": "Genereaza build/vs/SMMG3D.sln si cate o solutie pentru fiecare laborator si proiect (vezi build/vs/Solutii)",
+      "architecture": {
+        "value": "x64",
+        "strategy": "set"
+      },
+      "binaryDir": "${sourceDir}/build/vs",
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Windows"
+      }
+    },
+    {
       "name": "linux",
       "displayName": "Linux (Ninja, Debug)",
       "generator": "Ninja",
@@ -40,6 +55,11 @@
       "name": "windows-release",
       "configurePreset": "windows",
       "configuration": "Release"
+    },
+    {
+      "name": "vs-debug",
+      "configurePreset": "vs",
+      "configuration": "Debug"
     },
     {
       "name": "linux",

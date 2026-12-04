@@ -19,6 +19,7 @@ option(SMMG_WITH_ASSIMP "Incarcarea modelelor 3D cu Assimp" ON)
 option(SMMG_WITH_IMGUI "Panouri de parametri cu Dear ImGui" ON)
 option(SMMG_BUILD_EXAMPLES "Compileaza exemplele" ON)
 option(SMMG_BUILD_LABS "Compileaza laboratoarele" ON)
+option(SMMG_BUILD_PROJECTS "Compileaza proiectele" ON)
 option(SMMG_BUILD_SOLUTIONS "Compileaza si solutiile laboratoarelor (doar in repository-ul privat)" ON)
 
 set(SMMG_RESOURCE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/resources" CACHE PATH "Folderul cu resurse comune")
@@ -36,4 +37,19 @@ endif()
 
 if(SMMG_BUILD_LABS)
     add_subdirectory(labs)
+endif()
+
+if(SMMG_BUILD_PROJECTS)
+    add_subdirectory(projects)
+endif()
+
+# Cu generatorul Visual Studio: build/vs/Solutii are cate un .bat care deschide fiecare solutie
+# (cele pentru laboratoare si proiecte sunt scrise de smmg_add_folder).
+if(CMAKE_GENERATOR MATCHES "Visual Studio")
+    foreach(sln IN ITEMS "SMMG3D" "labs/Laboratoare" "projects/Proiecte")
+        get_filename_component(sln_name "${sln}" NAME)
+        string(REPLACE "/" "\\" sln_path "${sln}")
+        file(CONFIGURE OUTPUT "${CMAKE_BINARY_DIR}/Solutii/_${sln_name}.bat"
+             CONTENT "@start \"\" \"%~dp0..\\${sln_path}.sln\"\n" @ONLY NEWLINE_STYLE CRLF)
+    endforeach()
 endif()

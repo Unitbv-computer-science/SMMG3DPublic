@@ -1,0 +1,7 @@
+columns 723
+rows 579
+south 45.39972222
+north 45.56027778
+west 25.21972222
+east 25.42027778
+source SRTM 1 arc-second (N45E025.hgt), NASA/USGS, domeniu public
