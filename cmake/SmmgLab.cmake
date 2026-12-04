@@ -90,7 +90,23 @@ set_property(DIRECTORY PROPERTY VS_STARTUP_PROJECT ${start})
     if(CMAKE_GENERATOR MATCHES "Visual Studio")
         file(RELATIVE_PATH rel "${CMAKE_BINARY_DIR}/Solutii" "${CMAKE_CURRENT_BINARY_DIR}/${name}/${name}.sln")
         string(REPLACE "/" "\\" rel "${rel}")
-        file(CONFIGURE OUTPUT "${CMAKE_BINARY_DIR}/Solutii/${name}.bat"
-             CONTENT "@start \"\" \"%~dp0${rel}\"\n" @ONLY NEWLINE_STYLE CRLF)
+        smmg_write_sln_launcher("${name}.bat" "${rel}")
     endif()
+endfunction()
+
+# Scrie build/vs/Solutii/<bat>, care deschide solutia <rel> (cale relativa la folderul Solutii, cu "\").
+# Fisierele .bat se scriu la configurare, iar .sln abia la generare: daca configurarea a esuat sau nu
+# s-a terminat, lansatorul explica ce trebuie facut in loc de eroarea Windows "cannot find".
+function(smmg_write_sln_launcher bat rel)
+    file(CONFIGURE OUTPUT "${CMAKE_BINARY_DIR}/Solutii/${bat}" CONTENT [=[
+@echo off
+if exist "%~dp0@rel@" (
+    start "" "%~dp0@rel@"
+    exit /b 0
+)
+echo Solutia @rel@ nu a fost generata inca.
+echo Rulati Visual_Studio.bat din folderul repository-ului si asteptati mesajul de la final
+echo ("Solutiile sunt in build\vs"). Daca apare o eroare de descarcare, rulati-l din nou.
+pause
+]=] @ONLY NEWLINE_STYLE CRLF)
 endfunction()
