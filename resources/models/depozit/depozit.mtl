@@ -1,0 +1,5 @@
+newmtl depozit
+Kd 1 1 1
+Ks 0.3 0.3 0.3
+Ns 32
+map_Kd depozit.png

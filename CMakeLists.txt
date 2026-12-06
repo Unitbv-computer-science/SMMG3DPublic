@@ -17,6 +17,7 @@ set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/lib)
 
 option(SMMG_WITH_ASSIMP "Incarcarea modelelor 3D cu Assimp" ON)
 option(SMMG_WITH_IMGUI "Panouri de parametri cu Dear ImGui" ON)
+option(SMMG_WITH_AUDIO "Sunet cu miniaudio" ON)
 option(SMMG_BUILD_EXAMPLES "Compileaza exemplele" ON)
 option(SMMG_BUILD_LABS "Compileaza laboratoarele" ON)
 option(SMMG_BUILD_PROJECTS "Compileaza proiectele" ON)

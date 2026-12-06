@@ -10,6 +10,7 @@
 namespace smmg {
 class Camera;
 class Mesh;
+class Model;
 } // namespace smmg
 
 namespace smmg::fx {
@@ -39,6 +40,10 @@ public:
     void Begin(const Camera& camera, float aspectRatio, const SkyState& sky, float fogDensity = 0.0f);
 
     void Draw(const Mesh& mesh, const glm::mat4& model, const Material& material = {});
+#if SMMG_WITH_ASSIMP
+    // Un model incarcat din fisier, cu textura si culoarea fiecarei parti. 'tint' inmulteste culoarea.
+    void Draw(const Model& object, const glm::mat4& model, const glm::vec4& tint = glm::vec4(1.0f));
+#endif
 
     gl::Shader& Program() { return shader; }
 

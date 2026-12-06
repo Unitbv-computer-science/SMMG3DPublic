@@ -39,6 +39,16 @@ public:
 
     void Draw(const gl::Shader& shader) const;
 
+    // Parcurge partile modelului: f(const Mesh&, const Material&). Util cand desenati cu propriul shader
+    // (de exemplu in harta de umbre sau cu fx::SceneShader, care are alte uniforme).
+    template <class F>
+    void ForEachPart(F&& f) const
+    {
+        for (const Part& part : parts) {
+            f(part.mesh, materials[part.material]);
+        }
+    }
+
     std::size_t MeshCount() const { return parts.size(); }
     // Cutia de incadrare (axis-aligned bounding box) a modelului, in coordonate locale.
     glm::vec3 BoundsMin() const { return boundsMin; }

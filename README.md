@@ -10,11 +10,12 @@ Facultatea de Matematică și Informatică.
 | --- | --- |
 | `engine/` | Biblioteca `smmg::engine`: aplicație, input, shadere, buffere, texturi, framebuffer, mesh, modele, cameră |
 | `labs/` | Câte un folder per laborator: `README.md` cu îndrumarul și `starter/` cu scheletul de cod |
-| `projects/` | Cele 18 teme de proiect: fișa fiecărei teme (`README.md`) și scheletul de pornire (`starter/`) |
+| `projects/` | Cele 26 de teme de proiect: fișa fiecărei teme (`README.md`) și scheletul de pornire (`starter/`) |
 | `docs/` | Îndrumarul general (lucrul cu repository-ul) și lista îndrumarelor |
 | `examples/engine_demo` | Demo: cameră, mesh-uri generate, texturi, Blinn-Phong, skybox |
 | `examples/kit_demo` | Demo pentru kit-ul de proiect: teren SRTM cu imagine satelitară, cer zi–noapte, nori, particule, traseu, HUD |
-| `resources/` | Shadere, texturi, modele și date geografice comune (`resources/geo`: SRTM, Sentinel-2, GeoJSON) |
+| `examples/resurse_demo` | Demo pentru resursele comune: modele texturate încărcate din fișiere, sunet 3D, panoul de simulare |
+| `resources/` | Shadere, texturi, modele (`resources/models`), sunete (`resources/sounds`) și date geografice (`resources/geo`: SRTM, Sentinel-2, GeoJSON) |
 | `third_party/glad` | Încărcătorul OpenGL 4.6 core, generat cu glad2 |
 
 
@@ -27,8 +28,9 @@ explică clonarea, compilarea, salvarea lucrului și actualizările.
 
 ## Proiecte
 
-Lista temelor, regulile, etapele, evaluarea și kit-ul de proiect din engine sunt în
-[projects/README.md](projects/README.md). Fiecare temă are fișa ei în `projects/pNN_nume/README.md`.
+Temele, cerințele comune și criteriile de evaluare sunt în [projects/README.md](projects/README.md); regulile,
+etapele și kit-ul de proiect din engine sunt în [docs/proiecte.md](docs/proiecte.md). Fiecare temă are fișa ei în
+`projects/pNN_nume/README.md`.
 
 ## Cerințe
 
@@ -36,7 +38,7 @@ Lista temelor, regulile, etapele, evaluarea și kit-ul de proiect din engine sun
 - **Windows:** Visual Studio 2022 cu „Desktop development with C++” (include CMake).
 - **Linux:** `g++` 13+ sau `clang` 17+, `cmake` 3.24+, `ninja` și pachetele X11
   (`sudo apt install libx11-dev libxrandr-dev libxinerama-dev libxcursor-dev libxi-dev libgl-dev`).
-- Conexiune la internet la prima configurare: CMake descarcă GLFW, GLM, stb, Dear ImGui și Assimp.
+- Conexiune la internet la prima configurare: CMake descarcă GLFW, GLM, stb, Dear ImGui, Assimp și miniaudio.
 
 ## Compilare și rulare
 

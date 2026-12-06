@@ -3,6 +3,9 @@ file(GLOB_RECURSE engine_sources CONFIGURE_DEPENDS
 file(GLOB_RECURSE engine_headers CONFIGURE_DEPENDS
     "${CMAKE_CURRENT_SOURCE_DIR}/include/*.h")
 
+if(NOT SMMG_WITH_AUDIO)
+    list(FILTER engine_sources EXCLUDE REGEX ".*/audio/Miniaudio\\.cpp$")
+endif()
 if(NOT SMMG_WITH_ASSIMP)
     list(FILTER engine_sources EXCLUDE REGEX ".*/renderer/Model\\.cpp$")
 endif()
@@ -22,6 +25,14 @@ target_compile_definitions(smmg_engine PUBLIC
 if(SMMG_WITH_IMGUI)
     target_link_libraries(smmg_engine PUBLIC imgui)
     target_compile_definitions(smmg_engine PUBLIC SMMG_WITH_IMGUI=1)
+endif()
+if(SMMG_WITH_AUDIO)
+    find_package(Threads REQUIRED)
+    target_link_libraries(smmg_engine PRIVATE miniaudio Threads::Threads ${CMAKE_DL_LIBS})
+    target_compile_definitions(smmg_engine PUBLIC SMMG_WITH_AUDIO=1)
+    # Implementarea miniaudio si stb_vorbis: cod extern, fara avertismente.
+    set_source_files_properties("${CMAKE_CURRENT_SOURCE_DIR}/src/audio/Miniaudio.cpp" PROPERTIES
+        COMPILE_OPTIONS "$<IF:$<CXX_COMPILER_ID:MSVC>,/W0,-w>")
 endif()
 if(SMMG_WITH_ASSIMP)
     target_link_libraries(smmg_engine PUBLIC assimp::assimp)

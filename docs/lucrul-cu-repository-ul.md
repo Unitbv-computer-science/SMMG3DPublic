@@ -4,7 +4,7 @@ Toate laboratoarele folosesc același repository,
 [SMMG3DPublic](https://github.com/Unitbv-computer-science/SMMG3DPublic). În el găsiți engine-ul cursului
 (`engine/`), resursele comune (`resources/`) și, pentru fiecare laborator, un folder `labs/labNN_nume/`
 cu îndrumarul (`README.md`) și codul de pornire (`starter/`). Nu mai descărcați biblioteci și nu mai
-configurați proiecte de mână: CMake aduce automat GLFW, GLM, stb_image, Dear ImGui și Assimp.
+configurați proiecte de mână: CMake aduce automat GLFW, GLM, stb_image, Dear ImGui, Assimp și miniaudio.
 
 ## 1. Ce vă trebuie
 

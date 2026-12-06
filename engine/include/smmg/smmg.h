@@ -9,6 +9,7 @@
 #include <glm/gtc/matrix_transform.hpp>
 #include <glm/gtc/type_ptr.hpp>
 
+#include "smmg/audio/Audio.h"
 #include "smmg/core/Application.h"
 #include "smmg/core/Input.h"
 #include "smmg/core/Log.h"
@@ -40,4 +41,5 @@
 #if SMMG_WITH_IMGUI
 #include <imgui.h>
 #include "smmg/ui/Hud.h"
+#include "smmg/ui/SimulationPanel.h"
 #endif

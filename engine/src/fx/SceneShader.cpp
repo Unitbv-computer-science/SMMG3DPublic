@@ -2,6 +2,9 @@
 
 #include "smmg/core/Paths.h"
 #include "smmg/renderer/Mesh.h"
+#if SMMG_WITH_ASSIMP
+#include "smmg/renderer/Model.h"
+#endif
 #include "smmg/scene/Camera.h"
 #include "smmg/scene/Transform.h"
 
@@ -53,5 +56,19 @@ void SceneShader::Draw(const Mesh& mesh, const glm::mat4& model, const Material&
     }
     mesh.Draw();
 }
+
+#if SMMG_WITH_ASSIMP
+void SceneShader::Draw(const Model& object, const glm::mat4& model, const glm::vec4& tint)
+{
+    object.ForEachPart([&](const Mesh& mesh, const smmg::Material& part) {
+        Material m;
+        m.color = tint * glm::vec4(part.diffuseColor, 1.0f);
+        m.texture = part.diffuse.get();
+        m.specular = glm::clamp((part.specularColor.r + part.specularColor.g + part.specularColor.b) / 3.0f, 0.0f, 1.0f);
+        m.shininess = part.shininess;
+        Draw(mesh, model, m);
+    });
+}
+#endif
 
 } // namespace smmg::fx

@@ -4,6 +4,12 @@ Un oraș de jucărie în culori pastel, străbătut cu o mașină decapotabilă.
 
 **Nivel:** Mic–mediu. Este o temă la alegere, în locul uneia din setul de bază.
 
+## Cerințe comune
+
+Pe lângă cerințele de mai jos, proiectul îndeplinește cerințele comune tuturor temelor (cameră 3D, mesh-uri
+texturate încărcate din fișiere, lumină, umbre în shadere, cer cu nori și soare, sunet, 60 FPS), descrise în
+[projects/README.md](../README.md#cerințe-comune-tuturor-proiectelor).
+
 ## Cerințe minime
 
 1. Oraș stilizat în culori pastel: case, străzi, piscină, plajă, palmieri.
@@ -16,11 +22,11 @@ Locurile de completat din schelet sunt marcate în cod cu `TODO (cerinta N)`, cu
 ## Extensii (la alegere, cel puțin trei)
 
 - Toon shading cu contur
-- Umbre
 - Roată mare (de bâlci) animată
 - Apus
 - Instanțiere de clădiri
 - Capotă care se ridică și se coboară
+- Intersecții cu semafoare și mașini autonome pe trasee
 
 Puteți propune și alte extensii, de dificultate asemănătoare, cu acordul cadrului didactic.
 
@@ -37,7 +43,7 @@ Treceți în `CREDITS.md` (în folderul proiectului) sursa și licența fiecăru
 - `AABB`, `PushOut`: coliziuni
 - `hud::Gauge`: vitezometrul
 
-Lista completă a kit-ului de proiect este în [projects/README.md](../README.md#kit-ul-de-proiect-din-engine).
+Lista completă a kit-ului de proiect este în [docs/proiecte.md](../../docs/proiecte.md#kit-ul-de-proiect-din-engine).
 
 ## Punctul de plecare
 
@@ -49,18 +55,14 @@ minimă. Porniți-l din Visual Studio (`Visual_Studio.bat`, apoi `build/vs/Solut
 
 | Etapa | Săptămâna | Ce arătați (demo de 5 minute la laborator) |
 | --- | --- | --- |
-| 1 | S5 | Terenul sau scena, camera și modelele provizorii |
-| 2 | S8 | Texturi, iluminare, modelele finale, coliziuni |
-| 3 | S11 | Umbre, cer zi–noapte, apă, nori sau post-procesare, după temă |
+| 1 | S5 | Scena, camera, primele modele încărcate din fișiere |
+| 2 | S8 | Texturi, iluminare, sunet, logica temei (simulare, control, coliziuni) |
+| 3 | S11 | Umbre, cer cu nori și soare, interfața, cerințele temei aproape complete |
 | Final | săptămâna de suport | Prezentarea proiectului (10 minute), condusă de căpitan |
 
 ## Evaluare
 
-| Criteriu | Din nota proiectului |
-| --- | --- |
-| Cerințele minime | 50% |
-| Extensii (trei, câte una pentru fiecare membru) | 25% |
-| Calitate: cel puțin 30 FPS în laborator, fără erori OpenGL, cod organizat pe engine | 10% |
-| Prezentare și înțelegere: fiecare membru își explică partea și codul ales de profesor | 15% |
+Proiectul se notează după cele 6 criterii din [projects/README.md](../README.md#criterii-de-evaluare): număr de
+funcționalități 3D, comunicare, inovație, lucru în echipă, calitate/acuratețe și focalizare pe rezultate.
 
-Regulile comune (echipe, fork, AI, licențe) sunt în [projects/README.md](../README.md).
+Regulile comune (echipe, fork, AI, licențe) sunt în [docs/proiecte.md](../../docs/proiecte.md).

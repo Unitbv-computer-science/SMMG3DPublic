@@ -55,6 +55,20 @@ if(SMMG_WITH_IMGUI)
     target_link_libraries(imgui PUBLIC glfw)
 endif()
 
+# --- miniaudio: sunet (WAV, MP3, FLAC; OGG prin stb_vorbis) -----------------
+if(SMMG_WITH_AUDIO)
+    FetchContent_Declare(miniaudio
+        GIT_REPOSITORY https://github.com/mackron/miniaudio.git
+        GIT_TAG 0.11.21
+        GIT_SHALLOW TRUE)
+    FetchContent_GetProperties(miniaudio)
+    if(NOT miniaudio_POPULATED)
+        FetchContent_Populate(miniaudio)
+    endif()
+    add_library(miniaudio INTERFACE)
+    target_include_directories(miniaudio SYSTEM INTERFACE ${miniaudio_SOURCE_DIR})
+endif()
+
 # --- Assimp: incarcarea modelelor 3D (OBJ, FBX, glTF) -----------------------
 if(SMMG_WITH_ASSIMP)
     set(ASSIMP_BUILD_TESTS OFF CACHE BOOL "" FORCE)
